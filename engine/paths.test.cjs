@@ -53,8 +53,14 @@ test('reviewDir: explicit reviewDir beats AGENT_REVIEW_DIR, which beats the buil
   });
 });
 
-test('reviewDir: the env override does not leak out of the test', () => {
+test('withReviewDirEnv: restores AGENT_REVIEW_DIR even when the callback throws', () => {
   const before = process.env.AGENT_REVIEW_DIR;
-  withReviewDirEnv('.temp', () => {});
+  assert.throws(
+    () =>
+      withReviewDirEnv('.temp', () => {
+        throw new Error('boom');
+      }),
+    /boom/
+  );
   assert.strictEqual(process.env.AGENT_REVIEW_DIR, before);
 });
