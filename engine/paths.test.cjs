@@ -15,7 +15,9 @@ test('repoRoot: flag > env > cwd', () => {
 test('reviewDir: relative resolves under root; absolute wins; default .claude/review', () => {
   assert.strictEqual(reviewDir({ root: '/tmp/a', reviewDir: '.review' }), join('/tmp/a', '.review'));
   assert.strictEqual(reviewDir({ root: '/tmp/a', reviewDir: '/abs/dir' }), '/abs/dir');
-  assert.strictEqual(reviewDir({ root: '/tmp/a' }), join('/tmp/a', '.claude/review'));
+  withReviewDirEnv(undefined, () => {
+    assert.strictEqual(reviewDir({ root: '/tmp/a' }), join('/tmp/a', '.claude/review'));
+  });
 });
 
 // The env fallback is the middle branch of `opts.reviewDir || env || default`. Nothing else covers
